@@ -2938,59 +2938,39 @@ function openDetail(
     "Description non disponible.";
 
 
-  const links =
-    document.createElement("div");
+const links = document.createElement("div");
+links.className = "detail-links";
 
-  links.className =
-    "detail-links";
+const source = document.createElement("a");
+source.className = "detail-source";
+source.href = exhibition.url;
+source.target = "_blank";
+source.rel = "noopener noreferrer";
+source.textContent = "SOURCE";
 
+// Lien vers l'emplacement du lieu
+if (venueInfo?.address) {
+  const directions = document.createElement("a");
+  directions.className = "detail-directions";
+  directions.href = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(venueInfo.address)}`;
+  directions.target = "_blank";
+  directions.rel = "noopener noreferrer";
+  directions.textContent = "Y ALLER";
 
-  const source =
-    document.createElement("a");
+  links.appendChild(source);
+  links.appendChild(directions);
+} else {
+  links.appendChild(source);
+}
 
-  source.className =
-    "detail-source";
+const official = document.createElement("a");
+official.className = "detail-official";
+official.href = venueInfo?.official_url || "#";
+official.target = "_blank";
+official.rel = "noopener noreferrer";
+official.textContent = "SITE OFFICIEL";
 
-  source.href =
-    exhibition.url;
-
-  source.target =
-    "_blank";
-
-  source.rel =
-    "noopener noreferrer";
-
-  source.textContent =
-    "Source";
-
-
-  const official =
-    document.createElement("a");
-
-  official.className =
-    "detail-official";
-
-  official.href =
-    venueInfo?.official_url ||
-    "#";
-
-  official.target =
-    "_blank";
-
-  official.rel =
-    "noopener noreferrer";
-
-  official.textContent =
-    "Site officiel";
-
-
-  links.appendChild(
-    source
-  );
-
-  links.appendChild(
-    official
-  );
+links.appendChild(official);
 
 
   detailContent.appendChild(
