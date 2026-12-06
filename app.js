@@ -1442,7 +1442,8 @@ const MARQUEE_ORDERS = [
    ================================================== */
 
 function createVenueItem(
-  venueName
+  venueName,
+  itemIndex
 ) {
 
   const item =
@@ -1455,15 +1456,8 @@ function createVenueItem(
     "venue-marquee-item";
 
 
-  const venueIndex =
-    venueNames.indexOf(
-      venueName
-    );
-
-
   if (
-    venueIndex >= 0 &&
-    venueIndex % 2 === 0
+    itemIndex % 2 === 1
   ) {
 
     item.classList.add(
@@ -1566,17 +1560,17 @@ function buildMarqueeRow(
   ) {
 
     sequence.forEach(
-      (venueName) => {
+      (venueName, itemIndex) => {
 
         group.appendChild(
           createVenueItem(
-            venueName
+            venueName,
+            itemIndex
           )
         );
 
       }
     );
-
   }
 
 
