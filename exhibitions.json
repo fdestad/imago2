@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-08",
+  "updated": "2026-12-09",
   "venues": {
     "Louvre": {
       "hours": "LUN 09:00–18:00 · MAR fermé · MER 09:00–21:00 · JEU 09:00–18:00 · VEN 09:00–21:00 · SAM–DIM 09:00–18:00",
@@ -507,6 +507,15 @@
       "description": "Van Gogh, Redon, Gauguin, Cezanne, Degas, Morisot..."
     },
     {
+      "title": "Girls : Adolescence, mode et rébellion",
+      "venue": "Grand Palais",
+      "start": "2026-12-09",
+      "end": "2027-03-21",
+      "status": "current",
+      "url": "https://www.offi.fr/expositions-musees/grand-palais-5399/girls-adolescence-mode-et-rebellion-107375.html",
+      "description": "Les multiples représentations de l'adolescence féminine."
+    },
+    {
       "title": "Look ! 40 ans de mode au musée",
       "venue": "MAD",
       "start": "2026-09-30",
@@ -598,15 +607,6 @@
     }
   ],
   "upcoming": [
-    {
-      "title": "Girls : Adolescence, mode et rébellion",
-      "venue": "Grand Palais",
-      "start": "2026-12-09",
-      "end": "2027-03-21",
-      "status": "upcoming",
-      "url": "https://www.offi.fr/expositions-musees/grand-palais-5399/girls-adolescence-mode-et-rebellion-107375.html",
-      "description": "Les multiples représentations de l'adolescence féminine."
-    },
     {
       "title": "En volume !",
       "venue": "Galliera",
