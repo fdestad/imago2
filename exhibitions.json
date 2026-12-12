@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-11",
+  "updated": "2026-12-12",
   "venues": {
     "Louvre": {
       "hours": "LUN 09:00–18:00 · MAR fermé · MER 09:00–21:00 · JEU 09:00–18:00 · VEN 09:00–21:00 · SAM–DIM 09:00–18:00",
@@ -604,18 +604,18 @@
       "status": "current",
       "url": "https://www.offi.fr/expositions-musees/festival/bicentenaire-de-la-photographie-9208.html",
       "description": "26 événements"
-    }
-  ],
-  "upcoming": [
+    },
     {
       "title": "En volume !",
       "venue": "Galliera",
       "start": "2026-12-12",
       "end": "2027-10-17",
-      "status": "upcoming",
+      "status": "current",
       "url": "https://www.offi.fr/expositions-musees/musee-galliera-2366/en-volume-108381.html",
       "description": "Les techniques qui donnent corps au vêtement."
-    },
+    }
+  ],
+  "upcoming": [
     {
       "title": "Mika Ninagawa with EiM, Alive with Shadows",
       "venue": "Grand Palais",
