@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-14",
+  "updated": "2026-12-16",
   "venues": {
     "Louvre": {
       "hours": "LUN 09:00–18:00 · MAR fermé · MER 09:00–21:00 · JEU 09:00–18:00 · VEN 09:00–21:00 · SAM–DIM 09:00–18:00",
@@ -516,6 +516,15 @@
       "description": "Les multiples représentations de l'adolescence féminine."
     },
     {
+      "title": "Mika Ninagawa with EiM, Alive with Shadows",
+      "venue": "Grand Palais",
+      "start": "2026-12-16",
+      "end": "2027-03-21",
+      "status": "current",
+      "url": "https://www.offi.fr/expositions-musees/grand-palais-5399/mika-ninagawa-with-eim-alive-with-shadows-108347.html",
+      "description": "Expérience poétique à travers l'œuvre de l'artiste japonaise Mika Ninagawa de son collectif EiM."
+    },
+    {
       "title": "Look ! 40 ans de mode au musée",
       "venue": "MAD",
       "start": "2026-09-30",
@@ -615,15 +624,5 @@
       "description": "Les techniques qui donnent corps au vêtement."
     }
   ],
-  "upcoming": [
-    {
-      "title": "Mika Ninagawa with EiM, Alive with Shadows",
-      "venue": "Grand Palais",
-      "start": "2026-12-16",
-      "end": "2027-03-21",
-      "status": "upcoming",
-      "url": "https://www.offi.fr/expositions-musees/grand-palais-5399/mika-ninagawa-with-eim-alive-with-shadows-108347.html",
-      "description": "Expérience poétique à travers l'œuvre de l'artiste japonaise Mika Ninagawa de son collectif EiM."
-    }
-  ]
+  "upcoming": []
 }
