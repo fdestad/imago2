@@ -120,6 +120,24 @@
   },
   "current": [
     {
+      "title": "Towards a sea : Yu Nishimura",
+      "venue": "Lafayette",
+      "start": "2026-10-21",
+      "end": "2027-01-03",
+      "status": "current",
+      "url": "https://www.offi.fr/expositions-musees/lafayette-anticipations-7097/towards-a-sea-yu-nishimura-3338547.html",
+      "description": "Instituts culturels"
+    },
+    {
+      "title": "Vivresse : Hélène Fauquet",
+      "venue": "Lafayette",
+      "start": "2026-10-21",
+      "end": "2027-01-03",
+      "status": "current",
+      "url": "https://www.offi.fr/expositions-musees/lafayette-anticipations-7097/vivresse-helene-fauquet-3371517.html",
+      "description": "Instituts culturels Présentation Créée à l’initiative du groupe Galeries Lafayette, la Fondation est un lieu d’exposition et d’échanges consacré aux arts visuels et vivants. Située au cœur de Paris dans le Marais, Lafayette Anticipations invite à découvrir d’autres manières de voir, sentir et écouter le monde d’aujourd’hui pour mieux imaginer, grâce aux artistes, celui de demain. Gratuite, la programmation est à découvrir seul·es, en groupe ou accompagné·es par des médiateur·ices, pour une visite vivante et accessible. Lafayette Anticipations propose également des rencontres, visites et ateliers pour petit·es et grand·es. Ce lieu est répertorié dans nos rubriques : Théâtres, Concerts, Musées, Expositions. Services : Accès PMR Horaires : Du mercredi au dimanche 11h-19h, nocturne le jeudi jsq 21h. Fermetures : Lieu fermé le lundi, le mardi Site web : Partager sur : Derniers articles en relation"
+    },
+    {
       "title": "François Morellet, traits d'esprit",
       "venue": "Cité de l’architecture",
       "start": "2026-10-16",
@@ -327,6 +345,15 @@
       "description": "Centenaire de la mort du peintre."
     },
     {
+      "title": "De Mimi Cracra à L'Alphabet fou : Agnès Rosenstiehl, 60 ans de création",
+      "venue": "BnF",
+      "start": "2026-11-03",
+      "end": "2027-01-25",
+      "status": "current",
+      "url": "https://www.offi.fr/expositions-musees/bibliotheque-nationale-de-france-site-francois-mitterrand-1553/de-mimi-108249.html",
+      "description": "Histoire / Civilisations 1 festival Découvrez le festival actuellement à l'affiche :"
+    },
+    {
       "title": "Une statue pour la liberté : le rêve de Bartholdi, de Paris à New York",
       "venue": "Orsay",
       "start": "2026-09-15",
@@ -372,6 +399,15 @@
       "description": "L'art du paysage, de 1890 à nos jours."
     },
     {
+      "title": "Photographies japonaises de la Bibliothèque nationale de France",
+      "venue": "BnF",
+      "start": "2026-09-29",
+      "end": "2027-01-31",
+      "status": "current",
+      "url": "https://www.offi.fr/expositions-musees/bibliotheque-nationale-de-france-site-francois-mitterrand-1553/photographies-japonaises-de-la-bibliotheque-nationale-de-france-106447.html",
+      "description": "Art japonais Photographie Choix de la rédaction"
+    },
+    {
       "title": "Prix Marcel Duchamp 2026",
       "venue": "MAM",
       "start": "2026-10-02",
@@ -397,6 +433,15 @@
       "status": "current",
       "url": "https://www.offi.fr/expositions-musees/musee-galliera-2366/un-vestiaire-a-soi-feminites-dissidentes-au-19e-siecle-106724.html",
       "description": "L'appropriation par les femmes des codes vestimentaires masculins de leur temps."
+    },
+    {
+      "title": "Georges Perec. Modes d'emploi",
+      "venue": "BnF",
+      "start": "2026-10-13",
+      "end": "2027-02-14",
+      "status": "current",
+      "url": "https://www.offi.fr/expositions-musees/bibliotheque-nationale-de-france-site-francois-mitterrand-1553/georges-perec-modes-demploi-106335.html",
+      "description": "Histoire / Civilisations"
     },
     {
       "title": "Toi et ta bande",
