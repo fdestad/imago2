@@ -1,3 +1,4 @@
+
 import re
 import html
 import json
@@ -37,6 +38,7 @@ VENUES = [
     ("Jacquemart-André", "https://www.offi.fr/expositions-musees/musee-jacquemart-andre-2518.html"),
     ("Picasso", "https://www.offi.fr/expositions-musees/musee-picasso-2998.html")
 ]
+
 
 VENUE_INFO = {
     "Louvre": {
@@ -147,15 +149,16 @@ VENUE_INFO = {
         "hours": "MAR–DIM 10:00–18:00 · LUN fermé",
         "official_url": "https://www.zadkine.paris.fr/",
     },
-        "Jacquemart-André": {
+    "Jacquemart-André": {
         "hours": "LUN–JEU 10:00–18:00 · VEN 10:00–22:00 · SAM-DIM 10:00–19:00",
         "official_url": "https://www.musee-jacquemart-andre.com/fr",
     },
-        "Picasso": {
+    "Picasso": {
         "hours": "MAR-DIM 09:00–18:00 · LUN fermé",
         "official_url": "https://www.museepicassoparis.fr/",
     },
 }
+
 
 TODAY = date.today()
 UPCOMING_LIMIT = TODAY + timedelta(days=30)
@@ -186,16 +189,148 @@ def clean_text(value):
     return value.strip()
 
 
-def parse_exhibitions(source_url, text):
-    """
-    Extract all exhibition cards from L'Officiel.
+def parse_french_date_range(value):
+    """Parse une plage de dates française."""
+    months = {
+        "janvier": 1, "février": 2, "fevrier": 2, "mars": 3,
+        "avril": 4, "mai": 5, "juin": 6, "juillet": 7,
+        "août": 8, "aout": 8, "septembre": 9, "octobre": 10,
+        "novembre": 11, "décembre": 12, "decembre": 12,
+    }
 
-    L'Officiel uses schema.org VisualArtsEvent markup:
-      - itemprop="name"
-      - itemprop="startDate"
-      - itemprop="endDate"
-      - itemprop="url"
-      - itemprop="description"
+    text = clean_text(value).lower().replace("\u00a0", " ")
+
+    pattern = re.compile(
+        r"\bdu?\s*(\d{1,2})\s+([a-zéûôîàèùç]+)\s+(\d{4})"
+        r"\s+au\s+(\d{1,2})\s+([a-zéûôîàèùç]+)\s+(\d{4})\b",
+        re.IGNORECASE,
+    )
+
+    match = pattern.search(text)
+
+    if not match:
+        return None
+
+    d1, m1, y1, d2, m2, y2 = match.groups()
+
+    month1 = months.get(m1)
+    month2 = months.get(m2)
+
+    if not month1 or not month2:
+        return None
+
+    try:
+        return (
+            date(int(y1), month1, int(d1)),
+            date(int(y2), month2, int(d2)),
+        )
+    except ValueError:
+        return None
+
+
+def parse_officiel_heading_cards(source_url, text):
+    """
+    Repli ciblé pour Lafayette et la BnF.
+    Leurs pages Offi présentent les événements sous forme de titres h5
+    suivis des informations de chaque événement.
+    """
+
+    exhibitions = []
+
+    headings = list(
+        re.finditer(
+            r"<h5\b[^>]*>(.*?)</h5\s*>",
+            text,
+            re.IGNORECASE | re.DOTALL,
+        )
+    )
+
+    for index, heading in enumerate(headings):
+
+        end = (
+            headings[index + 1].start()
+            if index + 1 < len(headings)
+            else len(text)
+        )
+
+        block = text[heading.end():end]
+
+        title = clean_text(heading.group(1))
+
+        if not title or len(title) > 250:
+            continue
+
+        date_match = re.search(
+            r"(?:du?\s*)?\d{1,2}\s+[a-zéûôîàèùç]+\s+\d{4}\s+au\s+"
+            r"\d{1,2}\s+[a-zéûôîàèùç]+\s+\d{4}",
+            clean_text(block),
+            re.IGNORECASE,
+        )
+
+        if not date_match:
+            continue
+
+        dates = parse_french_date_range(date_match.group(0))
+
+        if not dates:
+            continue
+
+        # Priorité au lien contenu dans le titre ; sinon premier lien de la carte.
+        link_match = re.search(
+            r"<a\b[^>]*href\s*=\s*['\"]([^'\"]+)['\"]",
+            heading.group(1),
+            re.IGNORECASE | re.DOTALL,
+        )
+
+        if not link_match:
+            link_match = re.search(
+                r"<a\b[^>]*href\s*=\s*['\"]([^'\"]+)['\"]",
+                block,
+                re.IGNORECASE | re.DOTALL,
+            )
+
+        event_url = (
+            urljoin(source_url, html.unescape(link_match.group(1)))
+            if link_match
+            else source_url
+        )
+
+        # Le texte restant dans la carte sert de description éventuelle.
+        description_text = re.sub(
+            r"<a\b[^>]*>.*?</a\s*>",
+            " ",
+            block,
+            flags=re.IGNORECASE | re.DOTALL,
+        )
+
+        description_text = re.sub(
+            r"(?:du?\s*)?\d{1,2}\s+[a-zéûôîàèùç]+\s+\d{4}\s+au\s+"
+            r"\d{1,2}\s+[a-zéûôîàèùç]+\s+\d{4}",
+            " ",
+            description_text,
+            flags=re.IGNORECASE,
+        )
+
+        description = clean_text(description_text)
+
+        if len(description) > 1000:
+            description = description[:1000].strip()
+
+        exhibitions.append({
+            "title": title,
+            "start": dates[0],
+            "end": dates[1],
+            "url": event_url,
+            "description": description,
+        })
+
+    return exhibitions
+
+
+def parse_exhibitions(source_url, text, venue_name=None):
+    """
+    Extraction standard par balisage schema.org, conservée pour les lieux
+    qui utilisent A_musees_expositions. Repli HTML ciblé pour Lafayette et BnF.
     """
 
     pattern = re.compile(
@@ -242,40 +377,37 @@ def parse_exhibitions(source_url, text):
         if not title_match or not start_match or not end_match:
             continue
 
-        title = clean_text(title_match.group(1))
-        start = start_match.group(1)
-        end = end_match.group(1)
-
         try:
-            start_date = date.fromisoformat(start)
-            end_date = date.fromisoformat(end)
+            start_date = date.fromisoformat(start_match.group(1))
+            end_date = date.fromisoformat(end_match.group(1))
         except ValueError:
             continue
 
+        title = clean_text(title_match.group(1))
+
         if not title:
             continue
-
-        exhibition_url = (
-            urljoin(source_url, html.unescape(url_match.group(1)))
-            if url_match
-            else source_url
-        )
-
-        description = (
-            clean_text(description_match.group(1))
-            if description_match
-            else ""
-        )
 
         exhibitions.append({
             "title": title,
             "start": start_date,
             "end": end_date,
-            "url": exhibition_url,
-            "description": description,
+            "url": (
+                urljoin(source_url, html.unescape(url_match.group(1)))
+                if url_match
+                else source_url
+            ),
+            "description": (
+                clean_text(description_match.group(1))
+                if description_match
+                else ""
+            ),
         })
 
-    # Remove duplicates
+    # Repli uniquement sur Lafayette et la BnF, si le parseur standard ne trouve rien.
+    if not exhibitions and venue_name in ("Lafayette", "BnF"):
+        exhibitions = parse_officiel_heading_cards(source_url, text)
+
     unique = {}
 
     for exhibition in exhibitions:
@@ -347,7 +479,12 @@ def main():
 
         try:
             source = fetch(source_url)
-            all_exhibitions = parse_exhibitions(source_url, source)
+
+            all_exhibitions = parse_exhibitions(
+                source_url,
+                source,
+                venue_name,
+            )
 
             successful_sources += 1
 
@@ -406,11 +543,11 @@ def main():
     )
 
     data = {
-    "updated": TODAY.isoformat(),
-    "venues": VENUE_INFO,
-    "current": current,
-    "upcoming": upcoming,
-}
+        "updated": TODAY.isoformat(),
+        "venues": VENUE_INFO,
+        "current": current,
+        "upcoming": upcoming,
+    }
 
     with open(
         "exhibitions.json",
@@ -441,6 +578,7 @@ def main():
     if errors:
         print()
         print("ERREURS")
+
         for error in errors:
             print(
                 f"- {error['venue']} : "
