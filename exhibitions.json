@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-22",
+  "updated": "2026-12-23",
   "venues": {
     "Louvre": {
       "hours": "LUN 09:00–18:00 · MAR fermé · MER 09:00–21:00 · JEU 09:00–18:00 · VEN 09:00–21:00 · SAM–DIM 09:00–18:00",
@@ -669,5 +669,15 @@
       "description": "Les techniques qui donnent corps au vêtement."
     }
   ],
-  "upcoming": []
+  "upcoming": [
+    {
+      "title": "Les Persistances",
+      "venue": "Agnès B.",
+      "start": "2027-01-22",
+      "end": "2027-03-28",
+      "status": "upcoming",
+      "url": "https://www.offi.fr/expositions-musees/galerie-du-jour-agnes-b-4569/les-persistances-3414460.html",
+      "description": ""
+    }
+  ]
 }
