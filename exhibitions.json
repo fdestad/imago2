@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-28",
+  "updated": "2026-12-29",
   "venues": {
     "Louvre": {
       "hours": "LUN 09:00–18:00 · MAR fermé · MER 09:00–21:00 · JEU 09:00–18:00 · VEN 09:00–21:00 · SAM–DIM 09:00–18:00",
@@ -696,6 +696,15 @@
       "status": "upcoming",
       "url": "https://www.offi.fr/expositions-musees/jeu-de-paume-2556/jonathas-de-andrade-gueule-de-bois-tropicale-et-autres-histoires-108922.html",
       "description": "L'exposition consacrée au Brésilien Jonathas de Andrade rassemble une douzaine de projets dans lesquels l'artiste, revisitant traditions populaires, images vernaculaires et textes de référence, déconstruit les archétypes visuels liés à l'exotisme tropical, au métissage et aux inégalités sociales et raciales. Son travail invite à une réflexion sur des thèmes universels tels que le racisme, la classe sociale, le travail et la nature de l'oppression."
+    },
+    {
+      "title": "Le monde de Viktor&Rolf",
+      "venue": "MAD",
+      "start": "2027-01-28",
+      "end": "2027-07-04",
+      "status": "upcoming",
+      "url": "https://www.offi.fr/expositions-musees/les-arts-decoratifs-1462/le-monde-de-viktorrolf-108693.html",
+      "description": "Trente ans de haute couture."
     }
   ]
 }
